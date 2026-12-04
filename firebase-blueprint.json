@@ -1,0 +1,347 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated compliance engineer profile and workspace preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320,
+          "description": "Verified user email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User full name."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Enterprise organization name."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["analyst", "admin"],
+          "description": "Workspace role."
+        },
+        "defaultJurisdictions": {
+          "type": "array",
+          "description": "Preferred default jurisdictions (max 10)."
+        },
+        "strictEvidenceMode": {
+          "type": "boolean",
+          "description": "Require strict statutory citation verification before conclusions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "strictEvidenceMode", "createdAt", "updatedAt"]
+    },
+    "CorpusDocument": {
+      "title": "CorpusDocument",
+      "description": "User-uploaded regulatory statute or legal text in the searchable RAG corpus.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document identifier."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Document title."
+        },
+        "jurisdiction": {
+          "type": "string",
+          "enum": ["India", "EU", "USA", "UK", "Singapore"],
+          "description": "Applicable legal jurisdiction."
+        },
+        "legislationTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Official statute or regulation name."
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Primary statutory section or article."
+        },
+        "subsection": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Subsection or clause identifier."
+        },
+        "sourceFilename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Original uploaded filename."
+        },
+        "effectiveDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Effective date of legislation."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 120000,
+          "description": "Extracted plain-text statutory text for evidence retrieval."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["id", "userId", "title", "jurisdiction", "legislationTitle", "section", "sourceFilename", "content", "createdAt", "updatedAt"]
+    },
+    "ComplianceAnalysis": {
+      "title": "ComplianceAnalysis",
+      "description": "Cross-jurisdictional compliance analysis record with conflicts, architecture, policy, and rights audit.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Analysis identifier."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "productFeature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Name of product or feature analyzed."
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Target industry vertical."
+        },
+        "jurisdictions": {
+          "type": "array",
+          "description": "Selected jurisdictions (1 to 5)."
+        },
+        "verificationMode": {
+          "type": "string",
+          "enum": ["verified_ai_rag", "insufficient_evidence", "demo_simulation"],
+          "description": "Truthfulness label distinguishing real RAG AI from demo simulation."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "review_required", "blocked_rights_violation", "archived"],
+          "description": "Lifecycle state of the analysis."
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["critical", "high", "moderate", "low", "unverified"],
+          "description": "Aggregate compliance risk indicator."
+        },
+        "conflictCount": {
+          "type": "integer",
+          "description": "Count of detected legal conflicts."
+        },
+        "resolvedCount": {
+          "type": "integer",
+          "description": "Count of technically mitigated conflicts."
+        },
+        "inputSpec": {
+          "type": "object",
+          "description": "Full compliance specification input payload."
+        },
+        "resultPayload": {
+          "type": "object",
+          "description": "Structured agent findings, conflicts, architecture nodes, policy sections, and rights checks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["id", "userId", "productFeature", "industry", "jurisdictions", "verificationMode", "status", "riskLevel", "conflictCount", "resolvedCount", "inputSpec", "resultPayload", "createdAt", "updatedAt"]
+    },
+    "SimulatedAmendment": {
+      "title": "SimulatedAmendment",
+      "description": "Hypothetical regulatory amendment simulation linked to a compliance analysis.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Amendment identifier."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "analysisId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent ComplianceAnalysis ID."
+        },
+        "jurisdiction": {
+          "type": "string",
+          "enum": ["India", "EU", "USA", "UK", "Singapore"],
+          "description": "Jurisdiction of simulated amendment."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Hypothetical amendment title."
+        },
+        "proposedClause": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20000,
+          "description": "Text of simulated legal amendment."
+        },
+        "isHypothetical": {
+          "type": "boolean",
+          "description": "Always true; marks simulated amendment as non-enacted."
+        },
+        "simulationMode": {
+          "type": "string",
+          "enum": ["ai_simulation", "demo_simulation"],
+          "description": "Distinguishes AI evaluation from demo simulation."
+        },
+        "impactSummary": {
+          "type": "object",
+          "description": "Diff of old vs new conflicts, obligations, architecture, and policy changes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["id", "userId", "analysisId", "jurisdiction", "title", "proposedClause", "isHypothetical", "simulationMode", "impactSummary", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only compliance and Legal Rights Guardian audit record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Audit log identifier."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Owner Firebase Auth UID."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Event action name."
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["analysis", "corpus_document", "amendment", "rights_guardian", "policy_export"],
+          "description": "Resource type affected."
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Identifier of affected resource."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Human-readable audit description."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["id", "userId", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and compliance preferences scoped strictly to owner."
+    },
+    "/corpus_documents/{docId}": {
+      "schema": { "$ref": "#/entities/CorpusDocument" },
+      "description": "User-uploaded regulatory documents for citation-verified RAG."
+    },
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/ComplianceAnalysis" },
+      "description": "Saved cross-jurisdictional compliance analyses."
+    },
+    "/amendments/{amendmentId}": {
+      "schema": { "$ref": "#/entities/SimulatedAmendment" },
+      "description": "Hypothetical regulatory amendment simulations linked to analyses."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail for analyses, corpus uploads, and rights checks."
+    }
+  }
+}

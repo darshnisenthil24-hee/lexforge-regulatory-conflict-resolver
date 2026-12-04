@@ -1,0 +1,6 @@
+{
+  "name": "LEXFORGE – Cross-Jurisdictional Regulatory Conflict Resolver",
+  "description": "One Global Product. Multiple Laws. Zero Blind Spots. Enterprise regulatory intelligence, legal evidence engine, multi-agent compliance analysis, conflict matrix, architecture designer, and amendment simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
